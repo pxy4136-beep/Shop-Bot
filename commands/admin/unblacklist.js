@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('unblacklist').setDescription('Remove user from blacklist').setDefaultMemberPermissions(PermissionFlagsBits.Administrator).addUserOption(o=>o.setName('user').setRequired(true).setDescription('User')),async execute(interaction,client){const user=interaction.options.getUser('user');client.db.prepare('UPDATE users SET blacklisted=0,blacklist_reason=NULL WHERE user_id=?').run(user.id);await interaction.reply({content:`✅ <@${user.id}> has been unblacklisted.`,ephemeral:true});}};
+

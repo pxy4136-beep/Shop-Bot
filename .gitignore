@@ -1,0 +1,5 @@
+node_modules/
+shop.db*
+backup-*.json
+.env
+config.json

@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('seller').setDescription('Seller dashboard').setDefaultMemberPermissions(PermissionFlagsBits.Administrator),async execute(interaction,client){const revenue=client.db.prepare(`SELECT COALESCE(SUM(price),0) as t FROM orders WHERE status IN ('paid','delivered')`).get().t;const embed=new EmbedBuilder().setTitle('🏪 Seller Dashboard').addFields({name:'Total Revenue',value:`${client.config.currencySymbol}${revenue.toFixed(2)}`,inline:true},{name:'Quick Commands',value:'`/sellerstats` `/sellerstock` `/sellerorders`',inline:false}).setColor(client.config.colors.primary);await interaction.reply({embeds:[embed],ephemeral:true});}};
+

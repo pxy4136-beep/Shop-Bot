@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('sellerstock').setDescription('Seller’s available stock').setDefaultMemberPermissions(PermissionFlagsBits.Administrator),async execute(interaction,client){const products=client.db.prepare('SELECT name,stock,price FROM products WHERE active=1 ORDER BY name').all();const embed=new EmbedBuilder().setTitle('📦 Seller Stock').setColor(client.config.colors.info);embed.setDescription(products.map(p=>`**${p.name}** — Stock: ${p.stock} | ${client.config.currencySymbol}${p.price}`).join('\n')||'No products');await interaction.reply({embeds:[embed],ephemeral:true});}};
+

@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('sellerorders').setDescription('View recent orders').setDefaultMemberPermissions(PermissionFlagsBits.Administrator),async execute(interaction,client){const orders=client.db.prepare('SELECT * FROM orders ORDER BY created_at DESC LIMIT 15').all();const embed=new EmbedBuilder().setTitle('🛒 Recent Orders').setColor(client.config.colors.info);const desc=orders.map(o=>`**${o.id}** — ${o.product_name} | ${o.status} | ${client.config.currencySymbol}${o.price}`).join('\n');embed.setDescription(desc||'No orders');await interaction.reply({embeds:[embed],ephemeral:true});}};
+

@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('logs').setDescription('View recent logs').setDefaultMemberPermissions(PermissionFlagsBits.Administrator),async execute(interaction,client){const logs=client.db.prepare('SELECT * FROM logs ORDER BY created_at DESC LIMIT 15').all();const embed=new EmbedBuilder().setTitle('📜 Recent Logs').setColor(client.config.colors.info);const desc=logs.map(l=>`**${l.type}** — ${l.created_at}\nUser: ${l.user_id||'N/A'}`).join('\n\n')||'No logs.';embed.setDescription(desc.slice(0,4090));await interaction.reply({embeds:[embed],ephemeral:true});}};
+

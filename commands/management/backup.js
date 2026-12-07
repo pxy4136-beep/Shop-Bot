@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js'); const fs=require('fs');
+module.exports={data:new SlashCommandBuilder().setName('backup').setDescription('Backup bot/server configuration').setDefaultMemberPermissions(PermissionFlagsBits.Administrator),async execute(interaction,client){const backup={products:client.db.prepare('SELECT * FROM products').all(),settings:client.db.prepare('SELECT * FROM settings').all(),timestamp:new Date().toISOString()};fs.writeFileSync(`backup-${Date.now()}.json`,JSON.stringify(backup,null,2));await interaction.reply({content:'✅ Backup created (saved as JSON file on the server).',ephemeral:true});}};
+

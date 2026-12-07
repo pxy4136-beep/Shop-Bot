@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('viewstock').setDescription('View detailed stock').setDefaultMemberPermissions(PermissionFlagsBits.Administrator),async execute(interaction,client){const products=client.db.prepare('SELECT * FROM products ORDER BY category,name').all();const embed=new EmbedBuilder().setTitle('📦 Full Stock Overview').setColor(client.config.colors.info);const desc=products.map(p=>`**${p.name}** (${p.category}) — Stock: **${p.stock}** | ${client.config.currencySymbol}${p.price}`).join('\n');embed.setDescription(desc.slice(0,4090)||'No products.');await interaction.reply({embeds:[embed],ephemeral:true});}};
+

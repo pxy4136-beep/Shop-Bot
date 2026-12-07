@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('clearstock').setDescription('Set stock to 0').setDefaultMemberPermissions(PermissionFlagsBits.Administrator).addStringOption(o=>o.setName('name').setRequired(true).setDescription('Product name')),async execute(interaction,client){const name=interaction.options.getString('name');const result=client.db.prepare('UPDATE products SET stock=0 WHERE name LIKE ?').run(`%${name}%`);await interaction.reply({content:result.changes?'✅ Stock cleared.':'❌ Product not found.',ephemeral:true});}};
+

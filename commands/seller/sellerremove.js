@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('sellerremove').setDescription('Remove product (seller)').setDefaultMemberPermissions(PermissionFlagsBits.Administrator).addStringOption(o=>o.setName('name').setRequired(true).setDescription('Product name')),async execute(interaction,client){const name=interaction.options.getString('name'),result=client.db.prepare('DELETE FROM products WHERE name LIKE ?').run(`%${name}%`);await interaction.reply({content:result.changes?'✅ Product removed.':'❌ Product not found.',ephemeral:true});}};
+

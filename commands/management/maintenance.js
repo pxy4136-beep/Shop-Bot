@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('maintenance').setDescription('Toggle maintenance mode').setDefaultMemberPermissions(PermissionFlagsBits.Administrator).addBooleanOption(o=>o.setName('enabled').setRequired(true).setDescription('Enable maintenance?')),async execute(interaction,client){const enabled=interaction.options.getBoolean('enabled');client.db.prepare('INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)').run('maintenance',enabled?'1':'0');await interaction.reply({content:`✅ Maintenance mode is now **${enabled?'ON':'OFF'}**.`,ephemeral:true});}};
+

@@ -1,0 +1,3 @@
+const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+module.exports={data:new SlashCommandBuilder().setName('cancelorder').setDescription('Force cancel an order').setDefaultMemberPermissions(PermissionFlagsBits.Administrator).addStringOption(o=>o.setName('id').setRequired(true).setDescription('Order ID')),async execute(interaction,client){const orderId=interaction.options.getString('id').toUpperCase();client.db.prepare(`UPDATE orders SET status='cancelled' WHERE id=?`).run(orderId);await interaction.reply({content:`✅ Order \`${orderId}\` cancelled.`,ephemeral:true});}};
+
